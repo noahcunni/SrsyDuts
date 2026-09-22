@@ -17,15 +17,16 @@ import Create from './pages/create/Create.jsx';
 import ProtectedRoute from "./ProtectedRoute.jsx";
 
 export const router = createBrowserRouter([
-    {
-        element: <PublicLayout />,
+    {  
+        // Anything public, throw the public layout on to handle public navbar.
+        element: <PublicLayout />, 
         children: [
-            {path: '/', element: <Landing/>},
+            {path: '/', element: <Landing/>}, // Landing page
         ]
     },{
-        element: <AuthLayout />,
+        element: <AuthLayout />, 
         children: [
-            {path: '/signup', element: <Signup/>},
+            {path: '/signup', element: <Signup/>}, 
             {path: '/signin', element: <Signin/>}
         ]
     },{
@@ -36,14 +37,13 @@ export const router = createBrowserRouter([
                 element: <AppLayout />,
                 children: [
                     {path: '/dashboard', element: <Dashboard/>},
-                    {   
-                        path: '/study', children: [
-                            {path: 'lesson', element: <Lesson />},
-                            {path: 'writing', element: <Writing />},
-                            {path: 'typing', element: <Typing />},
-                        ]
-                    },
-                    {path: '/create', element: <Create />},
+                    {path: '/study', children: [ 
+                        {path: 'lesson', element: <Lesson />},
+                        {path: 'writing', element: <Writing />},
+                        {path: 'typing', element: <Typing />},
+                    ]},
+                    // Admin board, used to add cards.
+                    {path: '/create', element: <Create />}, 
                 ]
             }
         ]

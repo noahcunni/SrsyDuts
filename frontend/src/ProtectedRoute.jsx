@@ -13,7 +13,7 @@ function ProtectedRoute() {
 
     // If the session is loading, print a simple loading...
     if (session === undefined) { 
-            return <div>Loading...</div>
+            return <div>Loading...</div>;
     } 
 
     // If the session does not exist anymore, send the user back to landing page.
