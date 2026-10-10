@@ -37,18 +37,22 @@ public class CardsController {
     public Summary getSummary(Authentication auth) {
         UUID uuid = UUID.fromString(auth.getName());
 
+        // How many more cards the user can learn based off the limit.
         int newVocabLimit = Math.max(0, userCardsService.VOCAB_LIMIT - userCardsService.countIntroducedToday(uuid, "vocab"));
         int newKanjiLimit = Math.max(0, userCardsService.KANJI_LIMIT - userCardsService.countIntroducedToday(uuid, "kanji"));
 
+        // How many cards are available to learn, based off availability and root progress.
         int newKanjiCount = kanjiService.getReadyKanjiForUser(uuid, newKanjiLimit).size();
         int newVocabCount = vocabService.getReadyVocabForUser(uuid, newVocabLimit).size(); 
 
+        // How many writing / typing cards.
         int writing = vocabService.getWritingVocabForUser(uuid).size() 
             + kanjiService.getWritingKanjiForUser(uuid).size();
         int typing = vocabService.getTypingVocabForUser(uuid).size();
 
         SrsSummary srsStats = userCardsService.getSrsSummary(uuid);
 
+        // Parse card stats into arr
         int[] statArr = new int[7];
         statArr[0] = srsStats.getNew();
         statArr[1] = srsStats.getBeginner();
@@ -58,8 +62,10 @@ public class CardsController {
         statArr[5] = srsStats.getVocabMastered();
         statArr[6] = srsStats.getKanjiMastered();
         
+        // Get a count of all vocab and typing cards that srsyduts has.
         long totalCards = vocabService.countAll() + kanjiService.countAll();
 
+        // Package it.
         Summary cardSummary = new Summary(newKanjiCount, newVocabCount, writing, typing, statArr, totalCards);
         return cardSummary;
     }
@@ -67,12 +73,14 @@ public class CardsController {
     /**
      * Grabs a set of new vocab and kanji cards. 
      * 
-     * Called by the Learning 
+     * Called upon loading the lesson page. 
      */
     @GetMapping("/api/cards/newCards")
     public NewCards getNewCards(Authentication auth) {
         UUID uuid = UUID.fromString(auth.getName());
 
+        // Check how many cards the user has introduced today,
+        // and subtract that from the type limit.
         int newVocabCount = Math.max(0, UserCardsService.VOCAB_LIMIT - userCardsService.countIntroducedToday(uuid, "vocab"));
         int newKanjiCount = Math.max(0, UserCardsService.KANJI_LIMIT - userCardsService.countIntroducedToday(uuid, "kanji"));
 
@@ -82,18 +90,30 @@ public class CardsController {
         return new NewCards(newKanji, newVocab);
     }
 
+    /**
+     * Returns all due writing cards.
+     * 
+     * Called upon laoding the writing page.
+     */
     @GetMapping("/api/cards/writing")
     public WritingCards getWritingCards(Authentication auth) {
         UUID uuid = UUID.fromString(auth.getName());
 
         List<Kanji> kanji = kanjiService.getWritingKanjiForUser(uuid);
         List<Vocab> vocab = vocabService.getWritingVocabForUser(uuid);
+
         return new WritingCards(kanji, vocab);
     }
 
+    /**
+    * Returns all due typing cards.
+    * 
+    * Called upon laoding the typing page.
+    */
     @GetMapping("/api/cards/typing")
     public TypingCards getTypingCards(Authentication auth) {
         UUID uuid = UUID.fromString(auth.getName());
+
         List<TypingVocab> vocab = vocabService.getTypingVocabForUser(uuid);
 
         return new TypingCards(vocab);
