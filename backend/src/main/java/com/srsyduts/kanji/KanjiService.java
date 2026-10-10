@@ -14,14 +14,6 @@ public class KanjiService {
         this.kanjiRepository = kanjiRepository;
     }
 
-    public List<Kanji> getAllKanji() {
-        return kanjiRepository.findAll();
-    }
-
-    public Kanji getKanjiById(Long id) {
-        return kanjiRepository.findById(id).orElseThrow();
-    }
-
     public List<Kanji> getReadyKanjiForUser(UUID userId, int limit) {
         return kanjiRepository.getReadyKanjiForUser(userId, limit);
     }
