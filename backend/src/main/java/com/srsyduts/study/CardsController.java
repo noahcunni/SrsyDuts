@@ -27,6 +27,12 @@ public class CardsController {
         this.vocabService = vocabService;
     }
 
+    /**
+     * Collects data about new card count, due card count,
+     * and total user progress.
+     * 
+     * Called by the dashboard upon loading.
+     */
     @GetMapping("/api/cards/summary")
     public Summary getSummary(Authentication auth) {
         UUID uuid = UUID.fromString(auth.getName());
@@ -36,9 +42,6 @@ public class CardsController {
 
         int newKanjiCount = kanjiService.getReadyKanjiForUser(uuid, newKanjiLimit).size();
         int newVocabCount = vocabService.getReadyVocabForUser(uuid, newVocabLimit).size(); 
-
-        //int newVocab = vocabService.getReadyVocabForUser(uuid, 8).size();
-        //int newKanji = kanjiService.getReadyKanjiForUser(uuid, 3).size();
 
         int writing = vocabService.getWritingVocabForUser(uuid).size() 
             + kanjiService.getWritingKanjiForUser(uuid).size();
@@ -61,12 +64,17 @@ public class CardsController {
         return cardSummary;
     }
 
+    /**
+     * Grabs a set of new vocab and kanji cards. 
+     * 
+     * Called by the Learning 
+     */
     @GetMapping("/api/cards/newCards")
     public NewCards getNewCards(Authentication auth) {
         UUID uuid = UUID.fromString(auth.getName());
 
-        int newVocabCount = Math.max(0, userCardsService.VOCAB_LIMIT - userCardsService.countIntroducedToday(uuid, "vocab"));
-        int newKanjiCount = Math.max(0, userCardsService.KANJI_LIMIT - userCardsService.countIntroducedToday(uuid, "kanji"));
+        int newVocabCount = Math.max(0, UserCardsService.VOCAB_LIMIT - userCardsService.countIntroducedToday(uuid, "vocab"));
+        int newKanjiCount = Math.max(0, UserCardsService.KANJI_LIMIT - userCardsService.countIntroducedToday(uuid, "kanji"));
 
         List<Vocab> newVocab = vocabService.getReadyVocabForUser(uuid, newVocabCount);
         List<Kanji> newKanji = kanjiService.getReadyKanjiForUser(uuid, newKanjiCount);
