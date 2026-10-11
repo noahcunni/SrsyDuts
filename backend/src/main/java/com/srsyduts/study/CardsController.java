@@ -38,8 +38,8 @@ public class CardsController {
         UUID uuid = UUID.fromString(auth.getName());
 
         // How many more cards the user can learn based off the limit.
-        int newVocabLimit = Math.max(0, userCardsService.VOCAB_LIMIT - userCardsService.countIntroducedToday(uuid, "vocab"));
-        int newKanjiLimit = Math.max(0, userCardsService.KANJI_LIMIT - userCardsService.countIntroducedToday(uuid, "kanji"));
+        int newVocabLimit = Math.max(0, UserCardsService.VOCAB_LIMIT - userCardsService.countIntroducedToday(uuid, "vocab"));
+        int newKanjiLimit = Math.max(0, UserCardsService.KANJI_LIMIT - userCardsService.countIntroducedToday(uuid, "kanji"));
 
         // How many cards are available to learn, based off availability and root progress.
         int newKanjiCount = kanjiService.getReadyKanjiForUser(uuid, newKanjiLimit).size();
