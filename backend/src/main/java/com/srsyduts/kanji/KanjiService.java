@@ -13,7 +13,12 @@ public class KanjiService {
     public KanjiService(KanjiRepository kanjiRepository) {
         this.kanjiRepository = kanjiRepository;
     }
-
+    
+    /**
+     * Misleading name!
+     * This method returns a list of cards with no user history
+     * Only returns new cards!
+     */
     public List<Kanji> getReadyKanjiForUser(UUID userId, int limit) {
         return kanjiRepository.getReadyKanjiForUser(userId, limit);
     }

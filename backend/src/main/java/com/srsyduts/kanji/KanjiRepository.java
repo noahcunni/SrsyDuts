@@ -10,6 +10,10 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface KanjiRepository extends JpaRepository<Kanji, Long> {
+    /**
+     * Returns a list of kanji cards with no user history.
+     * Limit is the max amount this method can return.
+     */
     @Query(value = """
     SELECT k.* FROM kanji k
     WHERE
@@ -23,7 +27,7 @@ public interface KanjiRepository extends JpaRepository<Kanji, Long> {
     LIMIT :limit
     """, nativeQuery = true)
     List<Kanji> getReadyKanjiForUser(@Param("userId") UUID userId, @Param("limit") int limit);
-    // Grabs card with no history (only new cards)
+    
 
     @Query(value = """
     SELECT k.* FROM kanji k

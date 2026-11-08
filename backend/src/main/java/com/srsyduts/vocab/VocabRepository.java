@@ -11,7 +11,12 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface VocabRepository extends JpaRepository<Vocab, Long> {
-
+    /**
+     * This query returns a list of vocabulary cards with no user history.
+     * In order for a vocab to be considered, any kanji it contains must
+     * be a level of 4 or more.
+     * Limit is how many cards will be returned, max.
+     */
     @Query(value = """
         SELECT v.* FROM vocab v
         WHERE
@@ -50,7 +55,7 @@ public interface VocabRepository extends JpaRepository<Vocab, Long> {
         )
     """, nativeQuery = true)
     boolean isVocabReadyForUser(@Param("userId") UUID userId, @Param("vocabId") Long vocabId);
-
+    
     @Query(value = """
     SELECT v.* FROM vocab v
     JOIN user_cards uc ON uc.vocab_id = v.id
@@ -62,7 +67,10 @@ public interface VocabRepository extends JpaRepository<Vocab, Long> {
     ORDER BY v.id
     """, nativeQuery = true)
     List<Vocab> getWritingVocabForUser(@Param("userId") UUID userId);
-
+    
+    /**
+     * Returns list of any due typing vocab.
+     */
     @Query(value = """
         SELECT v.id, v.english, v.hiragana, v.jpn, uc.direction
         FROM vocab v

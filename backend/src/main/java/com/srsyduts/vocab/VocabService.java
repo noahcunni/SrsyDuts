@@ -14,6 +14,10 @@ public class VocabService {
         this.vocabRepository = vocabRepository;
     }
 
+    /**
+     * This method returns a list of vocab cards with no user history.
+     * Only returns new cards!
+     */
     public List<Vocab> getReadyVocabForUser(UUID userId, int limit) {
         return vocabRepository.findReadyVocabForUser(userId, limit);
     }

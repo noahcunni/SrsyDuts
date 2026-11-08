@@ -9,13 +9,20 @@ import org.springframework.stereotype.Service;
 public class UserCardsService {
     public static final int KANJI_LIMIT = 3;
     public static final int VOCAB_LIMIT = 8;
-
+    
     private final UserCardsRepository userCardsRepository;
 
     public UserCardsService(UserCardsRepository userCardsRepository) {
         this.userCardsRepository = userCardsRepository;
     }
-
+    
+    /**
+     * Used in CardsController for calculating how many new cards a user can get.
+     */
+    public int countIntroducedToday(UUID userId, String cardType) {
+        return userCardsRepository.countIntroducedToday(userId, cardType);
+    }
+    
     public List<UserCard> getAllUserCards() {
         return userCardsRepository.findAll();
     }
@@ -52,9 +59,6 @@ public class UserCardsService {
         return userCardsRepository.getSrsSummary(userId);
     }
 
-    public int countIntroducedToday(UUID userId, String cardType) {
-        return userCardsRepository.countIntroducedToday(userId, cardType);
-    }
 
     public void save(UserCard card) {
         userCardsRepository.save(card);

@@ -29,7 +29,6 @@ public interface UserCardsRepository extends JpaRepository<UserCard, Long>  {
         @Param("cardType") String cardType,
         @Param("cardDirection") String direction);
 
-
     @Query(value = """
     SELECT
         COUNT(*) FILTER (WHERE uc.srs_level BETWEEN 0 AND 2) AS new,
