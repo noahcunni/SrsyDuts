@@ -9,7 +9,10 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
 import com.srsyduts.srs.IntroduceRequest;
-import com.srsyduts.vocab.Vocab;
+import com.srsyduts.usercards.Exceptions.CardAlreadyExistsException;
+import com.srsyduts.usercards.Exceptions.InvalidCardTypeException;
+import com.srsyduts.usercards.Exceptions.NewCardLimitReachedException;
+import com.srsyduts.usercards.Exceptions.VocabNotReadyException;
 import com.srsyduts.vocab.VocabService;
 
 import jakarta.transaction.Transactional;
@@ -30,32 +33,26 @@ public class UserCardsService {
 
     @Transactional
     public String introduceCardForUser(UUID uuid, IntroduceRequest request) {
-        // Check if the card the user is trying to introduce is even available for them, or hasn't been introduced before.
-        // USE ENUMS FOR TYPES?
         String cardType = request.getCardType();
         Long cardId = request.getCardId();
 
         // ----------------- Check if type is valid ----------------- // 
-        if (cardType == null || cardId == null || !CARD_TYPES.contains(cardType)) 
-            throw new ResponseStatusException(HttpStatus.CONFLICT, 
-                "Type: " + cardType + ", is not valid type"); 
+        if (!CARD_TYPES.contains(cardType)) 
+            throw new InvalidCardTypeException(cardType);
 
         // ----------------- Check if card exists ----------------- //
         if (existsByUserIdAndVocabIdAndCardType(uuid, cardId, cardType))
-            throw new ResponseStatusException(HttpStatus.CONFLICT, 
-                "Card already exists in user_cards: " + request.getCardId());
+            throw new CardAlreadyExistsException(cardId, cardType);
 
-        // ----------------- Check daily limit ----------------- // 
+        // ----------------- Check daily limit ----------------- //
+        int added = countIntroducedToday(uuid, cardType); 
         int limit = cardType.equals("kanji") ? KANJI_LIMIT : VOCAB_LIMIT;
-        if (countIntroducedToday(uuid, cardType) >= limit)
-            throw new ResponseStatusException(HttpStatus.CONFLICT, 
-            "Cannot introduce: Reached daily kanji lesson limit.");
+        if (added >= limit)
+            throw new NewCardLimitReachedException(cardType, added, limit);
 
         // ----------------- If vocab, check if roots are ready ----------------- //
         if (cardType.equals("vocab") && !vocabService.isVocabReadyForUser(uuid, cardId))
-            throw new ResponseStatusException(HttpStatus.CONFLICT, 
-                "Vocab isn't ready for review, id: " + request.getCardId());
-        
+            throw new VocabNotReadyException(cardId);        
 
         // ----------------- Make cards ----------------- // 
         switch (cardType) {
@@ -67,41 +64,22 @@ public class UserCardsService {
     }
     
     private void makeKanjiCard(UUID uuid, IntroduceRequest request) {
-        UserCard card = new UserCard();
-        card.setUserId(uuid);
-        card.setVocabId(request.getCardId());
-        card.setCardType(request.getCardType());
-        card.setDirection("writing");
-        card.setSrsLevel((short) 0);
-
-        save(card);
+        save(buildCard(uuid, request, "writing"));
     }
 
     private void makeVocabCard(UUID uuid, IntroduceRequest request) {
-        UserCard writing = new UserCard();
-        writing.setUserId(uuid);
-        writing.setVocabId(request.getCardId());
-        writing.setSrsLevel((short) 0);
-        writing.setCardType("vocab");
-        writing.setDirection("writing");
-        save(writing); // Set Writing
+        save(buildCard(uuid, request, "writing"));
+        save(buildCard(uuid, request, "jpn_eng"));
+        save(buildCard(uuid, request, "jpn_hira"));
+    }
 
-        UserCard typing1 = new UserCard();
-        typing1.setUserId(uuid);
-        typing1.setVocabId(request.getCardId());
-        typing1.setSrsLevel((short) 0);
-        typing1.setCardType("vocab");
-        typing1.setDirection("jpn_eng");
-        
-        UserCard typing2 = new UserCard();
-        typing2.setUserId(uuid);
-        typing2.setVocabId(request.getCardId());
-        typing2.setSrsLevel((short) 0);
-        typing2.setCardType("vocab");
-        typing2.setDirection("jpn_hira");
-
-        save(typing1);
-        save(typing2);
+    private UserCard buildCard(UUID uuid, IntroduceRequest request, String direction) {
+        return UserCard.builder()
+            .userId(uuid)
+            .vocabId(request.getCardId())
+            .srsLevel((short) 0)
+            .direction(direction)
+            .build();
     }
 
     public int countIntroducedToday(UUID userId, String cardType) {

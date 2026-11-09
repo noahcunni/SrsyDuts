@@ -16,6 +16,8 @@ import com.srsyduts.usercards.UserCard;
 import com.srsyduts.usercards.UserCardsService;
 import com.srsyduts.vocab.VocabService;
 
+import jakarta.validation.Valid;
+
 @RestController // Tell spring that this accepts http requests
 public class SRSController {
     private final UserCardsService userCardsService;
@@ -28,7 +30,7 @@ public class SRSController {
 
     @PostMapping("api/introduce")
     public ResponseEntity<String> introduceCard(Authentication auth,
-            @RequestBody IntroduceRequest request) {
+           @Valid @RequestBody IntroduceRequest request) {
 
         UUID uuid = UUID.fromString(auth.getName());
         String resultMessage = userCardsService.introduceCardForUser(uuid, request);

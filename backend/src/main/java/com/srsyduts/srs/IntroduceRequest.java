@@ -1,11 +1,10 @@
 package com.srsyduts.srs;
 
-import org.antlr.v4.runtime.misc.NotNull;
-
+import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 
 @Data
 public class IntroduceRequest {
-    private Long cardId;
-    private String cardType;
+    @NotNull private Long cardId;
+    @NotNull private String cardType;
 }
