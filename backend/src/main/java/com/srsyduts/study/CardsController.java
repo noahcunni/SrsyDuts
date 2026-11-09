@@ -104,7 +104,7 @@ public class CardsController {
 
         return new WritingCards(kanji, vocab);
     }
-
+    
     /**
     * Returns all due typing cards.
     * 

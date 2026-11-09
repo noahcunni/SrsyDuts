@@ -5,6 +5,7 @@ import java.util.Map;
 import java.util.UUID;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -26,85 +27,12 @@ public class SRSController {
     }
 
     @PostMapping("api/introduce")
-    public String introduceCard(Authentication auth,
+    public ResponseEntity<String> introduceCard(Authentication auth,
             @RequestBody IntroduceRequest request) {
+
         UUID uuid = UUID.fromString(auth.getName());
-
-        // Before posting to database VALIDATE!
-        // Check if the card the user is trying to introduce is even available for them, or hasn't been introduced before.
-
-        if (request.getCardType().compareTo("kanji") == 0 && userCardsService.KANJI_LIMIT <= userCardsService.countIntroducedToday(uuid, "kanji")) 
-            throw new ResponseStatusException(HttpStatus.CONFLICT, 
-        "Cannot introduce: Reached daily kanji lesson limit.");
-
-
-        if (request.getCardType().compareTo("vocab") == 0 && userCardsService.VOCAB_LIMIT <= userCardsService.countIntroducedToday(uuid, "vocab")) 
-            throw new ResponseStatusException(HttpStatus.CONFLICT, 
-        "Cannot introduce: Reached daily vocab lesson limit.");
-
-
-        // If the card does exist
-        if (!userCardsService.existsByUserIdAndVocabIdAndCardType(uuid, request.getCardId(), request.getCardType())) {
-            // Check type.
-            if (request.getCardType().compareTo("kanji") == 0) {
-                // ADD KANJI HERE
-                makeKanjiCard(uuid, request);
-                return "Added kanji to user_cards, id: " + request.getCardId();
-            }
-            else if (request.getCardType().compareTo("vocab") == 0) {
-                // Check if the vocabs roots are learned
-                if (vocabService.isVocabReadyForUser(uuid, request.getCardId())) {
-                    // ADD VOCAB HERE
-                    makeVocabCard(uuid, request);
-                    return "Added vocab to user_cards, id: " + request.getCardId();
-                } 
-                throw new ResponseStatusException(HttpStatus.CONFLICT, 
-                    "Vocab isn't ready for review, id: " + request.getCardId());
-            } else {
-                throw new ResponseStatusException(HttpStatus.CONFLICT, 
-                    "type does not match kanji or vocab: " + request.getCardType());
-            }
-        } else {
-            throw new ResponseStatusException(HttpStatus.CONFLICT, 
-                "Card already exists in user_cards: " + request.getCardId());
-        }
-    }
-
-    private void makeKanjiCard(UUID uuid, IntroduceRequest request) {
-        System.out.println("MAKING KANJI");
-        UserCard card = new UserCard();
-        card.setUserId(uuid);
-        card.setVocabId(request.getCardId());
-        card.setCardType(request.getCardType());
-        card.setDirection("writing");
-        card.setSrsLevel((short) 0);
-        userCardsService.save(card);
-    }
-
-    private void makeVocabCard(UUID uuid, IntroduceRequest request) {
-        UserCard writing = new UserCard();
-        writing.setUserId(uuid);
-        writing.setVocabId(request.getCardId());
-        writing.setSrsLevel((short) 0);
-        writing.setCardType("vocab");
-        writing.setDirection("writing");
-        userCardsService.save(writing); // Set Writing
-
-        UserCard typing1 = new UserCard();
-        typing1.setUserId(uuid);
-        typing1.setVocabId(request.getCardId());
-        typing1.setSrsLevel((short) 0);
-        typing1.setCardType("vocab");
-        typing1.setDirection("jpn_eng");
-        userCardsService.save(typing1);
-        
-        UserCard typing2 = new UserCard();
-        typing2.setUserId(uuid);
-        typing2.setVocabId(request.getCardId());
-        typing2.setSrsLevel((short) 0);
-        typing2.setCardType("vocab");
-        typing2.setDirection("jpn_hira");
-        userCardsService.save(typing2);
+        String resultMessage = userCardsService.introduceCardForUser(uuid, request);
+        return ResponseEntity.ok(resultMessage);
     }
 
     @PostMapping("api/srs/writingCorrect")
