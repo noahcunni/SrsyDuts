@@ -1,4 +1,4 @@
-package com.srsyduts.usercards;
+package com.srsyduts.exceptions;
 
 import java.time.LocalDateTime;
 import java.util.HashMap;
@@ -9,10 +9,10 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
-import com.srsyduts.usercards.Exceptions.CardAlreadyExistsException;
-import com.srsyduts.usercards.Exceptions.InvalidCardTypeException;
-import com.srsyduts.usercards.Exceptions.NewCardLimitReachedException;
-import com.srsyduts.usercards.Exceptions.VocabNotReadyException;
+import com.srsyduts.exceptions.usercards.CardAlreadyExistsException;
+import com.srsyduts.exceptions.usercards.InvalidCardTypeException;
+import com.srsyduts.exceptions.usercards.NewCardLimitReachedException;
+import com.srsyduts.exceptions.vocab.VocabNotReadyException;
 
 
 /**
@@ -20,12 +20,15 @@ import com.srsyduts.usercards.Exceptions.VocabNotReadyException;
  */
 @RestControllerAdvice
 public class GlobalExceptionHandler {
+    // Tell the handler what to intercept.
     @ExceptionHandler({
         InvalidCardTypeException.class,
         CardAlreadyExistsException.class,
         NewCardLimitReachedException.class,
         VocabNotReadyException.class
     })
+
+    
     public ResponseEntity<Object> handleCardConflicts(RuntimeException ex) {
         Map<String, Object> body = new HashMap<>();
 

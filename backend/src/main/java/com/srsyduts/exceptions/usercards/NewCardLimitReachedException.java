@@ -1,4 +1,4 @@
-package com.srsyduts.usercards.Exceptions;
+package com.srsyduts.exceptions.usercards;
 
 public class NewCardLimitReachedException extends RuntimeException {
     public NewCardLimitReachedException(String type, int added, int limit) {

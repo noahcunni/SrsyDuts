@@ -1,4 +1,4 @@
-package com.srsyduts.usercards.Exceptions;
+package com.srsyduts.exceptions.vocab;
 
 public class VocabNotReadyException extends RuntimeException {
     public VocabNotReadyException(Long cardId) {

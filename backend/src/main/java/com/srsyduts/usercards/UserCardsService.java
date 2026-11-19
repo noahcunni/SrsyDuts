@@ -8,11 +8,11 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
+import com.srsyduts.exceptions.usercards.CardAlreadyExistsException;
+import com.srsyduts.exceptions.usercards.InvalidCardTypeException;
+import com.srsyduts.exceptions.usercards.NewCardLimitReachedException;
+import com.srsyduts.exceptions.vocab.VocabNotReadyException;
 import com.srsyduts.srs.IntroduceRequest;
-import com.srsyduts.usercards.Exceptions.CardAlreadyExistsException;
-import com.srsyduts.usercards.Exceptions.InvalidCardTypeException;
-import com.srsyduts.usercards.Exceptions.NewCardLimitReachedException;
-import com.srsyduts.usercards.Exceptions.VocabNotReadyException;
 import com.srsyduts.vocab.VocabService;
 
 import jakarta.transaction.Transactional;
@@ -31,6 +31,7 @@ public class UserCardsService {
         this.vocabService = vocabService;
     }
 
+    // ----------------- Introduce Cards ----------------- // 
     @Transactional
     public String introduceCardForUser(UUID uuid, IntroduceRequest request) {
         String cardType = request.getCardType();
@@ -60,7 +61,7 @@ public class UserCardsService {
             case "vocab" -> makeVocabCard(uuid, request);
         }
 
-        return "Added: type_" + cardType + " to user_cards: id_" + cardId;
+        return "Added type/id: " + cardType + "/" + cardId + " to user_cards";
     }
     
     private void makeKanjiCard(UUID uuid, IntroduceRequest request) {
@@ -77,6 +78,7 @@ public class UserCardsService {
         return UserCard.builder()
             .userId(uuid)
             .vocabId(request.getCardId())
+            .cardType(request.getCardType())
             .srsLevel((short) 0)
             .direction(direction)
             .build();
@@ -121,7 +123,6 @@ public class UserCardsService {
     public SrsSummary getSrsSummary(UUID userId) {
         return userCardsRepository.getSrsSummary(userId);
     }
-
 
     public void save(UserCard card) {
         userCardsRepository.save(card);

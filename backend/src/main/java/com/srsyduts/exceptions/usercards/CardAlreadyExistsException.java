@@ -1,4 +1,4 @@
-package com.srsyduts.usercards.Exceptions;
+package com.srsyduts.exceptions.usercards;
 
 public class CardAlreadyExistsException extends RuntimeException {
     public CardAlreadyExistsException(Long cardId, String cardType) {

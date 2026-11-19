@@ -1,4 +1,4 @@
-package com.srsyduts.usercards.Exceptions;
+package com.srsyduts.exceptions.usercards;
 
 public class InvalidCardTypeException extends RuntimeException {
     public InvalidCardTypeException(String type) {

@@ -118,7 +118,7 @@ public class SRSController {
     }
 
     @PostMapping("api/srs/typingAnswer")
-    public Map typingAnswer(Authentication auth,
+    public Map<String, String> typingAnswer(Authentication auth,
         @RequestBody TypingRequest request)
     {
         UUID uuid = UUID.fromString(auth.getName());
