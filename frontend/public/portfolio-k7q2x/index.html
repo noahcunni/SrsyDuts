@@ -1,8 +1,9 @@
 <!doctype html>
 <!--
-  TEMPORARY ePortfolio for a class assignment. Self-contained: this folder is
-  the only thing it adds to the repo. To remove it, delete
-  frontend/public/portfolio-k7q2x/ (or revert the commit that added it).
+  TEMPORARY ePortfolio for a class assignment. It adds only this folder and
+  one rewrite line. To remove it, delete
+  frontend/public/portfolio-k7q2x/ and the "/portfolio-k7q2x" rewrite in
+  frontend/vercel.json (or revert the commits that added them).
 -->
 <html lang="en">
 <head>
@@ -12,56 +13,98 @@
   <title>Noah Cunningham | ePortfolio</title>
   <style>
     body {
-      max-width: 640px; margin: 0 auto; padding: 40px 20px;
+      max-width: 680px; margin: 0 auto; padding: 40px 20px;
       background: #100f16; color: #edeaf2;
       font-family: system-ui, sans-serif; line-height: 1.6;
     }
     a { color: #ff5d8f; }
-    nav { display: flex; gap: 16px; margin-bottom: 32px; }
+    nav { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 32px; }
     img { width: 96px; height: 96px; border-radius: 50%; }
     h1 { margin: 12px 0 4px; }
-    h2 { margin-top: 40px; }
-    h3 { margin-bottom: 4px; }
+    h2 { margin-top: 48px; }
+    h3 { margin: 32px 0 4px; }
+    dl { margin: 8px 0; }
+    dt { color: #a79fb3; font-weight: 600; margin-top: 8px; }
+    dd { margin: 0; }
     .muted { color: #a79fb3; }
   </style>
 </head>
 <body>
   <nav>
     <a href="#artifacts">Artifacts</a>
-    <a href="#priorities">Revision Priorities</a>
-    <a href="#reflection">Reflection</a>
-  </nav>
+    <a href="#priorities">Revision Priorities</a>  </nav>
 
   <img src="https://github.com/noahcunni.png" alt="Photo of Noah Cunningham" />
   <h1>Noah Cunningham</h1>
-  <p class="muted">Computer Science, Appalachian State University</p>
-  <p>Full-stack developer. This is my technical communication portfolio for this semester.</p>
+  <p class="muted">Appalachian State University · B.S. Computer Science, expected May 2028</p>
+  <p>I'm a Computer Science student interested in full-stack development and embedded systems. I like building web apps with Java, Spring Boot, and React, and I've worked with Raspberry Pis and ESP32s in some of my other projects.</p>
   <p><a href="https://github.com/noahcunni">GitHub</a> · <a href="https://srsyduts.com">SrsyDuts.com</a></p>
 
   <h2 id="artifacts">Artifacts</h2>
 
+  <!-- Artifact 1 -->
   <h3>Spring Boot: Writing the First Endpoint</h3>
-  <p>A beginner tutorial that walks new Java developers from installing the JDK to running their first API endpoint. <a href="spring-boot-tutorial.pdf">Open PDF</a></p>
+  <p><a href="/portfolio-k7q2x/spring-boot-tutorial.pdf">Open PDF</a></p>
+  <dl>
+    <dt>What is it?</dt>
+    <dd>A step-by-step tutorial for building a first API endpoint in Spring Boot.</dd>
+    <dt>Audience</dt>
+    <dd>Students who know basic Java but have never built a backend.</dd>
+    <dt>Purpose</dt>
+    <dd>To take a reader from checking their Java version to seeing "Hello World!" in a browser, and to explain what an API and an endpoint are along the way.</dd>
+    <dt>What it demonstrates</dt>
+    <dd>Defining jargon for beginners, using an analogy (a McDonald's drive-through) to explain a system, giving separate steps for Windows, macOS, and Linux, and heading off common errors before the reader hits them.</dd>
+  </dl>
 
+  <!-- Artifact 2 -->
   <h3>The Talent Pipeline</h3>
-  <p>A white paper for engineering executives comparing three ways to handle junior hiring as AI takes on entry-level work. <a href="talent-pipeline-white-paper.pdf">Open PDF</a></p>
+  <p><a href="/portfolio-k7q2x/talent-pipeline-white-paper.pdf">Open PDF</a></p>
+  <dl>
+    <dt>What is it?</dt>
+    <dd>A white paper about the software engineering talent pipeline shrinking as AI takes on entry-level work.</dd>
+    <dt>Audience</dt>
+    <dd>Technical executives and headcount planners at medium-to-large software companies.</dd>
+    <dt>Purpose</dt>
+    <dd>AI now does much of the work junior developers used to learn from. The paper compares three ways to handle junior hiring and recommends keeping hiring steady while teaching juniors to use AI as a learning tool.</dd>
+    <dt>What it demonstrates</dt>
+    <dd>Research and citation, comparing options on the same criteria (cost, talent pipeline, skill growth), and a recommendation written for decision-makers.</dd>
+  </dl>
 
+  <!-- Artifact 3 -->
   <h3>SPOT Usability Study</h3>
-  <p>A team usability study of Boone's bus-tracking app, with prioritized recommendations for its designers. <a href="spot-usability-report.pdf">Open PDF</a></p>
+  <p><a href="/portfolio-k7q2x/spot-usability-report.pdf">Open PDF</a></p>
+  <dl>
+    <dt>What is it?</dt>
+    <dd>A team usability study and technical recommendation report on SPOT, the app Boone riders use to track AppalCART buses.</dd>
+    <dt>Audience</dt>
+    <dd>SPOT's designers and AppalCART decision-makers.</dd>
+    <dt>Purpose</dt>
+    <dd>To find out whether riders can use SPOT to plan a trip somewhere they've never been, and to recommend fixes in order of importance.</dd>
+    <dt>What it demonstrates</dt>
+    <dd>Planning and running a usability test, and tying every recommendation to observed evidence.</dd>
+    <dt>My contribution</dt>
+    <dd>I wrote the executive summary and the findings section, turning our session notes into evidence and consequences for each problem.</dd>
+  </dl>
 
+  <!-- Artifact 4 -->
   <h3>Professional Communication Package</h3>
-  <p>An application message, project spotlight, and job-talk response for Covestro's full-stack co-op. <a href="professional-package.pdf">Open PDF</a></p>
+  <p><a href="/portfolio-k7q2x/professional-package.pdf">Open PDF</a></p>
+  <dl>
+    <dt>What is it?</dt>
+    <dd>An application message, project spotlight, and job-talk response for Covestro's Supply Chain Application Developer Co-op.</dd>
+    <dt>Audience</dt>
+    <dd>Covestro's recruiters, the hiring manager, and the engineers who interview co-ops.</dd>
+    <dt>Purpose</dt>
+    <dd>To show proof that I can do what the role asks for: build full-stack apps, work with data, and deploy to the cloud.</dd>
+    <dt>What it demonstrates</dt>
+    <dd>Writing for a specific employer, and explaining the same project (SrsyDuts) three different ways: in an application message, a project write-up, and an interview answer.</dd>
+  </dl>
 
-  <h2 id="priorities">Revision Priorities</h2>
+  <h2 id="priorities">Revision Priorities for Week 16</h2>
   <ol>
-    <li>Add a short context statement (audience, purpose, what I revised) under each artifact.</li>
-    <li>Add screenshots of Spring Initializr to the tutorial where it describes the page.</li>
-    <li>Rewrite the usability report's "Core Usability Problem" section around the evidence instead of calling the app outdated.</li>
-    <li>Make the package's spotlight and job-talk Result sections stop repeating each other.</li>
-    <li>Write the final reflection.</li>
+    <li>Remove the stray "None" labels above the code blocks in the Spring Boot tutorial.</li>
+    <li>Fix the CI/CD line in the package's project spotlight: Vercel redeploys the frontend, and GitHub Actions only deploys the backend.</li>
+    <li>Finish the incomplete last sentence of finding 5.1 in the SPOT report ("For new students, visitors, and riders traveling to unfamiliar places.").</li>
   </ol>
-
-  <h2 id="reflection">Reflection</h2>
-  <p class="muted">Coming soon.</p>
 </body>
 </html>
